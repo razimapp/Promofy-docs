@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Promofy Standalone Founder Script</title>
+  <meta name="description" content="A standalone founder script for explaining Promofy to investors, partners, and potential acquirers." />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07090e;
+      --panel: rgba(255,255,255,0.055);
+      --panel-strong: rgba(255,255,255,0.085);
+      --line: rgba(255,255,255,0.13);
+      --text: #f5f7fb;
+      --muted: rgba(245,247,251,0.70);
+      --soft: rgba(245,247,251,0.48);
+      --green: #52ee75;
+      --cyan: #19bfe9;
+      --amber: #ffbf69;
+      --shadow: 0 28px 80px rgba(0,0,0,0.42);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 2%, rgba(82,238,117,0.12), transparent 28%),
+        radial-gradient(circle at 86% 8%, rgba(25,191,233,0.14), transparent 30%),
+        linear-gradient(180deg, #07090e, #0a1018 54%, #07090e);
+    }
+    a { color: inherit; }
+    p, h1, h2, h3 { margin: 0; }
+    p { color: var(--muted); line-height: 1.72; }
+    strong { color: var(--text); }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px clamp(16px, 4vw, 48px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(7,9,14,0.78);
+      backdrop-filter: blur(18px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 850; letter-spacing: -0.03em; }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--green), var(--cyan));
+      color: #071018;
+      font-weight: 950;
+    }
+    .nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+    .nav a, .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 12px;
+      min-height: 38px;
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.035);
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .nav a:hover, .btn.primary { color: var(--text); border-color: rgba(82,238,117,0.35); background: rgba(82,238,117,0.11); }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 42px 0 80px; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: clamp(24px, 5vw, 64px);
+      align-items: center;
+      padding: clamp(28px, 5vw, 58px);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.075), rgba(255,255,255,0.026));
+      box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 18px;
+      color: var(--green);
+      font-size: 0.76rem;
+      font-weight: 850;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    h1 { max-width: 15ch; font-size: clamp(2.45rem, 5.2vw, 4.75rem); line-height: 1; letter-spacing: -0.06em; }
+    h1 span, .gradient { color: transparent; background: linear-gradient(105deg, #fff, #7ee5f3 48%, #52ee75); -webkit-background-clip: text; background-clip: text; }
+    .lede { max-width: 62ch; margin-top: 22px; font-size: clamp(1.02rem, 1.35vw, 1.18rem); line-height: 1.78; }
+    .hero-card, .card, .script-block, .prompt-card {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(180deg, var(--panel-strong), var(--panel));
+      box-shadow: var(--shadow);
+    }
+    .hero-card { padding: 26px; }
+    .hero-card h2 { margin-bottom: 12px; font-size: 1.35rem; letter-spacing: -0.03em; }
+    .hero-card ul { margin: 16px 0 0; padding-left: 20px; color: var(--muted); line-height: 1.6; }
+    .section { margin-top: 64px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 24px; }
+    .section-head h2 { max-width: 18ch; font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.05; letter-spacing: -0.052em; }
+    .section-head p { max-width: 58ch; }
+    .grid { display: grid; gap: 18px; }
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card { padding: 24px; }
+    .card h3 { margin-bottom: 10px; font-size: 1.12rem; letter-spacing: -0.02em; }
+    .label { display: block; margin-bottom: 12px; color: var(--soft); font-size: 0.72rem; font-weight: 850; letter-spacing: 0.13em; text-transform: uppercase; }
+    .script-block { padding: clamp(24px, 4vw, 38px); }
+    .script-block h3 { margin-bottom: 16px; font-size: clamp(1.35rem, 2.4vw, 2rem); letter-spacing: -0.04em; }
+    .script-text { font-size: clamp(1.02rem, 1.45vw, 1.18rem); line-height: 1.78; color: var(--muted); }
+    .script-text p + p { margin-top: 14px; }
+    .prompt-card { padding: 22px; border-color: rgba(25,191,233,0.26); }
+    .prompt-card p { font-size: 1.06rem; }
+    .steps { counter-reset: step; display: grid; gap: 12px; }
+    .step {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.035);
+    }
+    .step::before {
+      content: counter(step, decimal-leading-zero);
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      color: var(--green);
+      background: rgba(82,238,117,0.09);
+      font-size: 0.72rem;
+      font-weight: 900;
+    }
+    .step strong { display: block; margin-bottom: 6px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 22px; background: rgba(255,255,255,0.035); }
+    table { width: 100%; min-width: 760px; border-collapse: collapse; }
+    th, td { padding: 18px; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { color: var(--text); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    td { color: var(--muted); line-height: 1.55; }
+    tr:last-child td { border-bottom: 0; }
+    .callout { border-color: rgba(82,238,117,0.28); background: linear-gradient(135deg, rgba(82,238,117,0.10), rgba(25,191,233,0.06)); }
+    .footer { display: flex; justify-content: space-between; gap: 18px; margin-top: 64px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.09); color: var(--soft); }
+    @media print {
+      .topbar, .btn { display: none; }
+      body { background: white; color: #111; }
+      p, td, .script-text { color: #333; }
+      .wrap { width: 100%; padding: 0; }
+      .hero, .card, .script-block, .prompt-card, .table-wrap { box-shadow: none; border-color: #ddd; background: white; break-inside: avoid; }
+      .section { margin-top: 32px; }
+    }
+    @media (max-width: 880px) {
+      .topbar, .section-head { align-items: flex-start; flex-direction: column; }
+      .nav { justify-content: flex-start; }
+      .hero, .grid.two, .grid.three { grid-template-columns: 1fr; }
+      .hero { padding: 24px; }
+      h1 { font-size: clamp(2.35rem, 12vw, 3.65rem); }
+      .footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">P</span><span>Promofy Founder Script</span></div>
+    <nav class="nav" aria-label="Page navigation">
+      <a href="#script">Script</a>
+      <a href="#sequence">Sequence</a>
+      <a href="#users">Users</a>
+      <a href="#acquirers">Acquirers</a>
+      <button class="btn primary" type="button" onclick="window.print()">Print / PDF</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Standalone narrative</span>
+        <h1>Promofy turns sales methods into <span>executable AI workflows.</span></h1>
+        <p class="lede">Use this script to explain the business idea clearly to investors, partners, potential customers, or strategic acquirers. It is written to be simple, calm, and commercially credible.</p>
+      </div>
+      <aside class="hero-card">
+        <h2>One-line pitch</h2>
+        <p>Promofy is a sales execution operating system that helps teams apply their best sales method every time.</p>
+        <ul>
+          <li>Method-aware AI</li>
+          <li>Guided seller workflows</li>
+          <li>Human-approved actions</li>
+          <li>Lead-to-fulfilment context</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="script" class="section">
+      <div class="section-head">
+        <div><span class="eyebrow">Read this aloud</span><h2>Two-minute founder script.</h2></div>
+        <p>This is the smoothest version for a first conversation. It avoids jargon and explains why the product matters.</p>
+      </div>
+      <article class="script-block callout">
+        <h3>Promofy founder narrative</h3>
+        <div class="script-text">
+          <p>Promofy is building a sales execution operating system.</p>
+          <p>Sales is one of the biggest functions in the world because every business needs revenue. But even with CRMs, lead databases, call tools, dashboards, and AI chatbots, the actual seller workflow is still fragmented.</p>
+          <p>A seller often has to move between different tools to understand the prospect, qualify the opportunity, prepare the call, create the sales material, send the follow-up, and hand the customer into delivery. That creates inconsistency, slow execution, and lost context.</p>
+          <p>Promofy solves this by turning a company's best sales method into a guided workflow. It connects lead context, qualification, call preparation, generated sales assets, approval steps, and fulfilment handoff in one system.</p>
+          <p>The important point is that Promofy is not just another chatbot. The AI sits inside the sales method. It knows the customer context, the sales stage, the playbook, and which actions need human approval.</p>
+          <p>The first market is method-led sellers: sales coaches, agencies, and high-ticket B2B service firms. These customers already have a repeatable method, but they struggle to make students, operators, or sales teams execute it consistently.</p>
+          <p>If Promofy proves that it improves sales consistency, speed, and quality for these teams, it can expand into vertical sales playbooks and become the execution layer between CRM, sales engagement, lead intelligence, and AI agents.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="sequence" class="section">
+      <div class="section-head">
+        <div><span class="eyebrow">Conversation flow</span><h2>The sequence to explain it.</h2></div>
+        <p>Use this structure if someone asks, “What is Promofy and why does it matter?”</p>
+      </div>
+      <div class="steps">
+        <div class="step"><p><strong>Start with the size of the function.</strong> Sales is one of the largest and most important business functions because every company needs revenue.</p></div>
+        <div class="step"><p><strong>Explain the gap.</strong> The sales software market is crowded, but the real seller workflow is still fragmented across tools.</p></div>
+        <div class="step"><p><strong>Make the pain practical.</strong> CRM, lead data, call notes, decks, follow-ups, and handoffs often sit in separate places.</p></div>
+        <div class="step"><p><strong>Introduce the AI timing.</strong> AI is entering sales quickly, but generic AI does not know the company's sales method or approval rules.</p></div>
+        <div class="step"><p><strong>Position Promofy.</strong> Promofy turns a proven sales method into an executable workflow.</p></div>
+        <div class="step"><p><strong>Describe the product flow.</strong> It connects lead context, qualification, call preparation, generated assets, approvals, and fulfilment handoff.</p></div>
+        <div class="step"><p><strong>Define the first customers.</strong> The first users are coaches, agencies, and high-ticket B2B service firms with repeatable sales methods.</p></div>
+        <div class="step"><p><strong>Show the expansion.</strong> Start with paid design partners, then package repeatable vertical sales playbooks.</p></div>
+        <div class="step"><p><strong>Explain the strategic value.</strong> Over time, Promofy can become the execution layer between CRM, sales engagement, lead intelligence, and AI agents.</p></div>
+        <div class="step"><p><strong>Close with acquisition logic.</strong> Larger platforms could use Promofy to make their CRM and AI products more actionable inside daily revenue workflows.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><span class="eyebrow">Why it works</span><h2>Why this can be effective.</h2></div>
+        <p>The value is not more activity for its own sake. The value is better execution quality across a revenue process.</p>
+      </div>
+      <div class="grid three">
+        <article class="card"><span class="label">Quality</span><h3>Better qualification</h3><p>Promofy helps teams focus on customers that fit the method, rather than simply increasing lead volume.</p></article>
+        <article class="card"><span class="label">Speed</span><h3>Faster preparation</h3><p>Call prep, sales narratives, follow-ups, and assets can be generated from the same account context.</p></article>
+        <article class="card"><span class="label">Control</span><h3>Human approval</h3><p>Customer-facing actions can remain draft-first and approval-led, which improves trust and reduces risk.</p></article>
+        <article class="card"><span class="label">Consistency</span><h3>Repeatable method</h3><p>The best sales process becomes easier for students, operators, and new sellers to follow.</p></article>
+        <article class="card"><span class="label">Visibility</span><h3>Clearer operating data</h3><p>Teams can see where the workflow breaks: prospecting, qualification, follow-up, close, or handoff.</p></article>
+        <article class="card"><span class="label">Expansion</span><h3>Vertical playbooks</h3><p>Once one method works, it can be adapted for other niches and distributed as a repeatable system.</p></article>
+      </div>
+    </section>
+
+    <section id="users" class="section">
+      <div class="section-head">
+        <div><span class="eyebrow">Potential users</span><h2>Who would utilise Promofy?</h2></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>User</th><th>Why they need it</th><th>How Promofy helps</th></tr></thead>
+          <tbody>
+            <tr><td>Sales coaches</td><td>They teach a method, but students execute inconsistently.</td><td>Turns the method into guided student workflows.</td></tr>
+            <tr><td>Agencies</td><td>Lead quality, follow-up, and handoff quality often drift.</td><td>Connects prospecting, qualification, sales assets, and delivery context.</td></tr>
+            <tr><td>B2B service firms</td><td>High-ticket sales need strong discovery, proof, and follow-up.</td><td>Standardises the sales motion across operators and teams.</td></tr>
+            <tr><td>Sales managers</td><td>Top-seller knowledge is hard to transfer.</td><td>Packages the best sales method into repeatable workflows.</td></tr>
+            <tr><td>Revenue operations</td><td>Data exists, but action remains fragmented.</td><td>Adds an execution layer across CRM, data, calls, and approvals.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="acquirers" class="section">
+      <div class="section-head">
+        <div><span class="eyebrow">Strategic acquisition</span><h2>Who might buy this and why?</h2></div>
+        <p>The strongest acquisition case is built on customer proof: active usage, encoded methods, workflow data, and measurable improvements in speed or consistency.</p>
+      </div>
+      <div class="grid two">
+        <article class="card"><span class="label">Salesforce</span><h3>Guided execution for CRM and AI agents</h3><p>Promofy could strengthen Sales Cloud, Agentforce, or Enablement by turning CRM records and AI agents into practical seller workflows.</p></article>
+        <article class="card"><span class="label">HubSpot</span><h3>Simple guided selling for SMB teams</h3><p>HubSpot could use Promofy to make sales AI easier for small and mid-market teams that need practical workflows, not complex configuration.</p></article>
+        <article class="card"><span class="label">Gong</span><h3>From call insight to next action</h3><p>Gong could use Promofy to turn conversation intelligence into approved follow-ups, sales assets, and handoff steps.</p></article>
+        <article class="card"><span class="label">Outreach / Salesloft</span><h3>Beyond sequences</h3><p>Sales engagement platforms could move from activity automation to method-aware execution.</p></article>
+        <article class="card"><span class="label">Apollo / ZoomInfo</span><h3>Make lead data actionable</h3><p>Lead intelligence platforms could use Promofy to carry data into qualification, call preparation, and closing workflows.</p></article>
+        <article class="card"><span class="label">Notion / Airtable / Monday</span><h3>Vertical operating systems</h3><p>Work management platforms could package Promofy-like workflows for teams that want flexible systems rather than heavy CRMs.</p></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><span class="eyebrow">Acquisition pitch</span><h2>The line to use with platforms.</h2></div>
+      </div>
+      <article class="prompt-card">
+        <p><strong>Promofy turns sales methods into executable AI workflows.</strong> For a platform like Salesforce, HubSpot, Gong, Outreach, or Apollo, the value is making CRM data, sales intelligence, and AI agents more useful inside the seller's daily workflow. It is not another place to store data. It is the layer that helps teams decide and execute the next approved revenue action.</p>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><span class="eyebrow">Short versions</span><h2>Use the right length for the moment.</h2></div></div>
+      <div class="grid two">
+        <article class="script-block">
+          <h3>15-second version</h3>
+          <div class="script-text"><p>Promofy is a sales execution operating system. It turns a company's best sales method into a guided AI workflow so teams can qualify better, prepare faster, generate stronger sales assets, and keep humans in control of customer-facing actions.</p></div>
+        </article>
+        <article class="script-block">
+          <h3>30-second version</h3>
+          <div class="script-text"><p>Sales teams already have CRMs, lead tools, and AI chatbots, but the actual seller workflow is still fragmented. Promofy connects the prospect, the sales method, the conversation, the generated assets, approvals, and handoff into one guided system. The first users are coaches, agencies, and high-ticket B2B service teams that need their method executed consistently.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Promofy standalone founder script</span>
+      <span>Use for investors, partners, customers, and acquirer conversations</span>
+    </footer>
+  </main>
+</body>
+</html>
