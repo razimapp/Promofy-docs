@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Promofy Architecture</title>
+  <meta name="description" content="Current and target architecture for Promofy." />
+  <link rel="icon" type="image/png" href="./assets/promofy-favicon.png" />
+  <link rel="stylesheet" href="./investor.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./investor.html"><img src="./assets/promofy-logo.png" alt="Promofy" />Promofy <span>Investor</span></a>
+    <nav class="nav" aria-label="Investor navigation">
+      <a href="./investor.html">Overview</a><a href="./market.html">Market</a><a href="./acquisition.html">Acquisition</a><a class="active" href="./architecture.html">Architecture</a><a href="./roadmap.html">Roadmap</a><a href="./investor-deck.html">Deck</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div><span class="eyebrow">Architecture</span><h1>Simple prototype today. Clear SaaS path tomorrow.</h1><p class="lede">The current implementation is intentionally lightweight: static frontend, Python HTTP API, SQLite storage, shared skill registry, lead ingestion, call summaries, SalesGPT sessions, and approval records.</p></div>
+      <aside class="hero-card"><h2>Design principle</h2><p>Keep the core data model stable while replacing prototype infrastructure with production services as usage grows.</p></aside>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><span class="eyebrow">Current system</span><h2>Working baseline.</h2></div><p>This reflects the codebase today, not a future claim.</p></div>
+      <div class="grid three">
+        <article class="card accent"><span class="card-label">Frontend</span><h3>Static HTML, CSS, and JavaScript</h3><p>The active app lives in `frontend/app`. It includes guided vision screens, lead queue views, map view, call notes, follow-up, and a prototype toggle.</p></article>
+        <article class="card cyan"><span class="card-label">Backend</span><h3>Python API service</h3><p>A lightweight `http.server` API handles customer records, ingestion jobs, leads, contacts, call summaries, SalesGPT sessions, messages, and approvals.</p></article>
+        <article class="card amber"><span class="card-label">Data</span><h3>SQLite database</h3><p>SQLite is the right baseline for a prototype. The schema already maps to production concepts that can move to Postgres later.</p></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><span class="eyebrow">Core objects</span><h2>The data model follows the sales workflow.</h2></div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Object</th><th>Purpose</th><th>Investor relevance</th></tr></thead>
+          <tbody>
+            <tr><td>Customers and territories</td><td>Workspace ownership and target market geography.</td><td>Foundation for multi-tenant SaaS and vertical segmentation.</td></tr>
+            <tr><td>Ingestion jobs and connector events</td><td>Track lead sourcing attempts, connector status, counts, and failures.</td><td>Enables reliable data operations and future provider integrations.</td></tr>
+            <tr><td>Leads and contacts</td><td>Store account context, score, tier, fit reason, and discovered contacts.</td><td>Connects lead intelligence to execution workflows.</td></tr>
+            <tr><td>Call summaries</td><td>Extract transcript insight, summary, quality tier, token estimate, and cost estimate.</td><td>Shows path toward measurable AI usage and call intelligence.</td></tr>
+            <tr><td>Sales skill profiles</td><td>Store method name, niche, positioning, playbooks, tone, and default artifact mode.</td><td>Promofy's differentiation lives here: methods become reusable software configuration.</td></tr>
+            <tr><td>SalesGPT sessions, messages, approvals</td><td>Maintain conversation history, generated output, suggested actions, and approval state.</td><td>Supports safe human-in-the-loop AI selling.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section grid aside">
+      <article class="quote-panel"><span class="eyebrow">System shape</span><blockquote>Promofy should own the execution graph: source, account, method, conversation, asset, approval, and handoff.</blockquote><cite>Architecture thesis</cite></article>
+      <div class="grid two">
+        <article class="card"><span class="card-label">AI layer</span><h3>Artifact modes</h3><p>Current modes include draft reply, follow-up email, next-step recommendation, payment-link draft, narrative block, talk track, presentation outline, and follow-up pack.</p></article>
+        <article class="card"><span class="card-label">Control layer</span><h3>Human approval</h3><p>Suggested commercial actions can remain pending until a human approves them. This is important for trust, compliance, and customer confidence.</p></article>
+        <article class="card"><span class="card-label">Integration layer</span><h3>Connector-ready model</h3><p>The code already separates ingestion jobs and connector events, which supports future enrichment, CRM, calendar, call recording, and payment integrations.</p></article>
+        <article class="card"><span class="card-label">Cost layer</span><h3>Usage awareness</h3><p>Call summaries include token and cost estimates. This can evolve into usage-based pricing, customer limits, and margin control.</p></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><span class="eyebrow">Production path</span><h2>Upgrade only when the prototype proves demand.</h2></div></div>
+      <div class="grid four">
+        <article class="card"><span class="card-label">API</span><h3>Move to FastAPI</h3><p>Preserve contracts while adding stronger validation, routing, middleware, and documentation.</p></article>
+        <article class="card"><span class="card-label">Database</span><h3>Move to Postgres</h3><p>Support multi-tenant usage, migrations, backups, role-based access, and production reliability.</p></article>
+        <article class="card"><span class="card-label">Auth</span><h3>Add workspaces and users</h3><p>Separate coach, admin, operator, and student views with clear permissions.</p></article>
+        <article class="card"><span class="card-label">Ops</span><h3>Add observability</h3><p>Track connector failures, model usage, latency, cost, approvals, and workflow conversion.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="page-footer"><span>Promofy architecture</span><span>Current codebase plus production path</span></footer>
+</body>
+</html>
