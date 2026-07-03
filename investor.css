@@ -271,6 +271,13 @@ tr:last-child td { border-bottom: 0; }
   color: var(--faint);
   border-top: 1px solid rgba(255,255,255,0.08);
 }
+.page-footer a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.page-footer a:hover {
+  color: var(--green);
+}
 
 .deck-body { overflow: hidden; }
 .deck-shell { height: calc(100vh - 74px); width: 100vw; padding: 26px; }
